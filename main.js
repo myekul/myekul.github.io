@@ -53,9 +53,15 @@ function showCupheadTab(tabId) {
 }
 function specialTab() {
     return `
-    <button id='cupheadButton' onclick="playSound('category_select');showTab('cuphead')" class="button" style="width:40px">
+    <button id='cupheadButton' onclick="playSound('category_select');showTab('cuphead');preloadMyekulcomTab()" class="button" style="width:40px">
         <div class="cupheadIcon"></div>
     </button>`
+}
+function preloadMyekulcomTab() {
+    document.querySelectorAll('#myekulcomTab iframe[data-src]').forEach(iframe => {
+        iframe.src = iframe.dataset.src
+        delete iframe.dataset.src
+    })
 }
 function action() {
     allTabs.forEach(tab => {
@@ -86,8 +92,8 @@ function generateBallpit() {
     websites = [
         ['combined-leaderboard', 'var(--cuphead)'],
         ['run-recap', 'mediumpurple'],
-        ['dr-kahls-sav-inspector', 'lightgreen'],
-        ['inkwell-ils', 'dodgerblue'],
+        // ['dr-kahls-sav-inspector', 'lightgreen'],
+        // ['inkwell-ils', 'dodgerblue'],
         ['myekuldex', 'royalblue'],
         ['pikmin-place', 'limegreen'],
         ['star-haven', 'deepskyblue'],
